@@ -44,6 +44,16 @@ const childrenRouter = [
     component: RulesPage,
   },
   {
+    path: '5gpn-nodes',
+    name: ROUTE_NAME.fivegpnNodes,
+    component: () => import('@/views/FiveGPNNodesPage.vue'),
+  },
+  {
+    path: '5gpn-routing',
+    name: ROUTE_NAME.fivegpnRouting,
+    component: () => import('@/views/FiveGPNRoutingPage.vue'),
+  },
+  {
     path: '5gpn-setup-guide',
     name: ROUTE_NAME.fivegpnSetupGuide,
     component: () => import('@/views/FiveGPNSetupGuidePage.vue'),

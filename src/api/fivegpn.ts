@@ -424,6 +424,55 @@ export const putBotAPI = (body: {
 }) => axios.put<FiveGPNBotEnvelope>('/5gpn/bot', body)
 
 // ---------------------------------------------------------------------------
+// Static proxy nodes
+// ---------------------------------------------------------------------------
+
+export type FiveGPNNodeView = {
+  name: string
+  type: string
+  server?: unknown
+  port?: unknown
+  in_proxies: boolean
+}
+
+export type FiveGPNNodesView = {
+  revision: string
+  group: string
+  nodes: FiveGPNNodeView[]
+}
+
+export type FiveGPNNodesImportPreview = {
+  revision: string
+  candidate_revision: string
+  added: string[]
+  nodes: FiveGPNNodeView[]
+}
+
+export type FiveGPNNodesImportResult = {
+  revision: string
+  added: string[]
+  nodes: FiveGPNNodeView[]
+}
+
+export type FiveGPNNodesDeleteResult = {
+  revision: string
+  removed: string
+  nodes: FiveGPNNodeView[]
+}
+
+export const fetchNodesAPI = (signal?: AbortSignal) =>
+  axios.get<FiveGPNNodesView>('/5gpn/nodes', { signal, timeout: 5000 })
+
+export const previewNodesAPI = (body: { revision: string; content: string }) =>
+  axios.post<FiveGPNNodesImportPreview>('/5gpn/nodes/preview', body, { timeout: 120000 })
+
+export const importNodesAPI = (body: { revision: string; content: string }) =>
+  axios.post<FiveGPNNodesImportResult>('/5gpn/nodes/import', body, { timeout: 120000 })
+
+export const deleteNodeAPI = (name: string, body: { revision: string }) =>
+  axios.delete<FiveGPNNodesDeleteResult>(`/5gpn/nodes/${encodeURIComponent(name)}`, { data: body })
+
+// ---------------------------------------------------------------------------
 // DNS
 // ---------------------------------------------------------------------------
 

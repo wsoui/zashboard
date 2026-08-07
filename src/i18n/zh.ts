@@ -613,7 +613,32 @@ const zh: LANG_MESSAGE = {
 
   // 5gpn navigation and pages
   fivegpnDns: 'DNS',
+  fivegpnNodes: '添加代理组',
+  fivegpnRouting: '分流规则',
   fivegpnExtensions: '扩展',
+  fivegpnLoading: '加载中…',
+  fivegpnName: '名称',
+  fivegpnServer: '服务器',
+  fivegpnNodesHint:
+    '粘贴 Clash/Mihomo proxies YAML、ss://、vless://、vmess://、trojan://、hy2:// 链接，或 base64 订阅。新静态节点会追加到 Proxies。',
+  fivegpnNodesPastePlaceholder:
+    'ss://...\nvless://...\n\n# 也可以粘贴 Clash/Mihomo proxies YAML 或订阅内容',
+  fivegpnNodesPreview: '预览导入',
+  fivegpnNodesImport: '导入节点',
+  fivegpnNodesWillAdd: '将新增的节点',
+  fivegpnNodesCurrent: '当前静态节点',
+  fivegpnNodesEmpty: '还没有配置静态节点。',
+  fivegpnRoutingHint:
+    '支持导入 GitHub 规则 URL、粘贴 Clash/Surge 风格域名规则、转换简单覆写脚本，也可以手写规则。',
+  fivegpnRoutingModeAuto: '自动识别',
+  fivegpnRoutingModeGithub: 'GitHub 规则 URL',
+  fivegpnRoutingModeOverride: '覆写脚本',
+  fivegpnRoutingModeManual: '手写规则',
+  fivegpnRoutingConvert: '转换成规则',
+  fivegpnRoutingPlaceholder:
+    'https://raw.githubusercontent.com/.../rules.txt\nDOMAIN-SUFFIX,example.com\nDOMAIN,api.example.com\nDOMAIN-KEYWORD,google\n\n// 也可以粘贴带 host/domain 字符串的覆写片段',
+  fivegpnRoutingPreview: '转换结果',
+  fivegpnRoutingEmpty: '还没有配置手写分流规则。',
   fivegpnDnsAbsent:
     'DNS 引擎没有装上:它的文档没能加载,因此没有任何策略在生效 —— 这与「DNS 被关掉了」不是一回事。',
   fivegpnTabPolicy: '策略',

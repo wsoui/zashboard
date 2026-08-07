@@ -623,7 +623,32 @@ const en = {
 
   // 5gpn navigation and pages
   fivegpnDns: 'DNS',
+  fivegpnNodes: 'Proxy groups',
+  fivegpnRouting: 'Routing rules',
   fivegpnExtensions: 'Extensions',
+  fivegpnLoading: 'Loading…',
+  fivegpnName: 'Name',
+  fivegpnServer: 'Server',
+  fivegpnNodesHint:
+    'Paste Clash/Mihomo proxy YAML, ss://, vless://, vmess://, trojan://, hy2:// links, or a base64 subscription. New static nodes are appended to Proxies.',
+  fivegpnNodesPastePlaceholder:
+    'ss://...\nvless://...\n\n# or Clash/Mihomo proxies YAML / subscription content',
+  fivegpnNodesPreview: 'Preview import',
+  fivegpnNodesImport: 'Import nodes',
+  fivegpnNodesWillAdd: 'Nodes to add',
+  fivegpnNodesCurrent: 'Current static nodes',
+  fivegpnNodesEmpty: 'No static nodes are configured.',
+  fivegpnRoutingHint:
+    'Import GitHub rule URLs, paste Clash/Surge-style domain rules, convert simple override scripts, or write rules manually.',
+  fivegpnRoutingModeAuto: 'Auto detect',
+  fivegpnRoutingModeGithub: 'GitHub rule URL',
+  fivegpnRoutingModeOverride: 'Override script',
+  fivegpnRoutingModeManual: 'Manual rules',
+  fivegpnRoutingConvert: 'Convert to rules',
+  fivegpnRoutingPlaceholder:
+    'https://raw.githubusercontent.com/.../rules.txt\nDOMAIN-SUFFIX,example.com\nDOMAIN,api.example.com\nDOMAIN-KEYWORD,google\n\n// override snippets with host/domain strings are also accepted',
+  fivegpnRoutingPreview: 'Converted rules',
+  fivegpnRoutingEmpty: 'No manual routing rules are configured.',
   fivegpnDnsAbsent:
     'The DNS engine is not installed. Its document failed to load, so no policy is in effect — this is not the same as DNS being switched off.',
   fivegpnTabPolicy: 'Policy',

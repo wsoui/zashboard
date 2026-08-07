@@ -5,6 +5,7 @@ import {
   CubeTransparentIcon,
   DocumentTextIcon,
   GlobeAltIcon,
+  PlusCircleIcon,
   PuzzlePieceIcon,
   SignalIcon,
   SwatchIcon,
@@ -158,6 +159,8 @@ export enum ROUTE_NAME {
   rules = 'rules',
   // Capability gating hides 5gpn-specific pages from navigation on non-5gpn
   // backends instead of rendering pages that cannot function there.
+  fivegpnNodes = 'fivegpnNodes',
+  fivegpnRouting = 'fivegpnRouting',
   fivegpnDns = 'fivegpnDns',
   fivegpnSetupGuide = 'fivegpnSetupGuide',
   fivegpnExtensions = 'fivegpnExtensions',
@@ -172,6 +175,8 @@ export const ROUTE_ICON_MAP = {
   [ROUTE_NAME.connections]: ArrowsRightLeftIcon,
   [ROUTE_NAME.rules]: SwatchIcon,
   [ROUTE_NAME.logs]: DocumentTextIcon,
+  [ROUTE_NAME.fivegpnNodes]: PlusCircleIcon,
+  [ROUTE_NAME.fivegpnRouting]: SwatchIcon,
   [ROUTE_NAME.fivegpnDns]: SignalIcon,
   [ROUTE_NAME.fivegpnSetupGuide]: AcademicCapIcon,
   [ROUTE_NAME.fivegpnExtensions]: PuzzlePieceIcon,

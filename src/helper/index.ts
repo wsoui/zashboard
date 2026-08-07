@@ -1,5 +1,6 @@
 import { can } from '@/assembly/backend'
 import { connectionAccessor } from '@/assembly/connections'
+import { featureSupported } from '@/assembly/fivegpn/capabilities'
 import { dnsSupported } from '@/assembly/fivegpn/dns'
 import { interceptionSupported } from '@/assembly/fivegpn/interception'
 import { hiddenGroupMap, proxyMap } from '@/assembly/proxies'
@@ -125,10 +126,13 @@ export const getColorForLatency = (latency: number) => {
 }
 
 export const renderRoutes = computed(() => {
+  const nodesSupported = featureSupported('5gpn-nodes').value
   // capability gate per route; routes not listed here are always shown
   const routeCapable: Partial<Record<ROUTE_NAME, boolean>> = {
     [ROUTE_NAME.rules]: can('rules'),
     [ROUTE_NAME.tools]: can('tools'),
+    [ROUTE_NAME.fivegpnNodes]: nodesSupported,
+    [ROUTE_NAME.fivegpnRouting]: dnsSupported.value,
     [ROUTE_NAME.fivegpnDns]: dnsSupported.value,
     [ROUTE_NAME.fivegpnSetupGuide]: dnsSupported.value,
     [ROUTE_NAME.fivegpnExtensions]: interceptionSupported.value,
