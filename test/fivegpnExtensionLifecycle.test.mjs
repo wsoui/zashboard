@@ -113,8 +113,10 @@ test('every installed extension has a non-empty egress selector', () => {
     'utf8',
   )
 
-  assert.match(api, /egress_group:\s*string/u)
-  assert.doesNotMatch(api, /egress_group\?:/u)
+  const moduleSummary = api.match(/export type FiveGPNModuleSummary = \{[\s\S]*?\n\}/u)?.[0]
+  assert.ok(moduleSummary, 'the extension summary type is missing')
+  assert.match(moduleSummary, /egress_group:\s*string/u)
+  assert.doesNotMatch(moduleSummary, /egress_group\?:/u)
   assert.doesNotMatch(page, /fivegpnNoBinding|fivegpnUnboundEgress/u)
   const egressSelect = page.match(
     /<select[\s\S]*?:value="module\.egress_group"[\s\S]*?<\/select>/u,

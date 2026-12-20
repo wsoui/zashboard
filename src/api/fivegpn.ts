@@ -433,6 +433,7 @@ export type FiveGPNNodeView = {
   server?: unknown
   port?: unknown
   in_proxies: boolean
+  config: string
 }
 
 export type FiveGPNNodesView = {
@@ -460,6 +461,12 @@ export type FiveGPNNodesDeleteResult = {
   nodes: FiveGPNNodeView[]
 }
 
+export type FiveGPNNodesUpdateResult = {
+  revision: string
+  updated: string
+  nodes: FiveGPNNodeView[]
+}
+
 export const fetchNodesAPI = (signal?: AbortSignal) =>
   axios.get<FiveGPNNodesView>('/5gpn/nodes', { signal, timeout: 5000 })
 
@@ -469,8 +476,28 @@ export const previewNodesAPI = (body: { revision: string; content: string }) =>
 export const importNodesAPI = (body: { revision: string; content: string }) =>
   axios.post<FiveGPNNodesImportResult>('/5gpn/nodes/import', body, { timeout: 120000 })
 
+export const updateNodeAPI = (name: string, body: { revision: string; content: string }) =>
+  axios.put<FiveGPNNodesUpdateResult>(`/5gpn/nodes/${encodeURIComponent(name)}`, body, {
+    timeout: 120000,
+  })
+
 export const deleteNodeAPI = (name: string, body: { revision: string }) =>
   axios.delete<FiveGPNNodesDeleteResult>(`/5gpn/nodes/${encodeURIComponent(name)}`, { data: body })
+
+// ---------------------------------------------------------------------------
+// Mihomo fallback MATCH
+// ---------------------------------------------------------------------------
+
+export type FiveGPNFallbackView = {
+  revision: string
+  group: string
+}
+
+export const fetchFallbackAPI = (signal?: AbortSignal) =>
+  axios.get<FiveGPNFallbackView>('/5gpn/fallback', { signal, timeout: 5000 })
+
+export const putFallbackAPI = (body: { revision: string; group: string }) =>
+  axios.put<FiveGPNFallbackView>('/5gpn/fallback', body)
 
 // ---------------------------------------------------------------------------
 // DNS
@@ -481,6 +508,7 @@ export type FiveGPNPolicyRule = {
   kind: 'domain' | 'domain-suffix' | 'domain-keyword' | 'subscription'
   value: string
   intent: 'block' | 'direct' | 'proxy'
+  egress_group?: string
   enabled: boolean
   format?: string
   intervalSeconds?: number
@@ -570,7 +598,14 @@ export type FiveGPNQueryLogEntry = {
 export type FiveGPNExplanation = {
   name: string
   verdict: { verdict?: string; reason?: string }
-  rule?: { id: string; kind: string; value: string; intent: string; entries: number }
+  rule?: {
+    id: string
+    kind: string
+    value: string
+    intent: string
+    egress_group?: string
+    entries: number
+  }
   capture?: {
     extensionId: string
     extensionName?: string
