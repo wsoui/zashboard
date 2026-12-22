@@ -1,0 +1,1 @@
+import{Hr as e,hi as t,in as n,jr as r,ui as i}from"./setup-sepHEEYw.js";e(),i();var a=t(0),o=t(0),s=(e={offsetTop:8,offsetBottom:8})=>{let{offsetTop:t,offsetBottom:i}=e,s=r(()=>n.value?a.value+t:0),c=r(()=>n.value?o.value+i:0);return{padding:r(()=>n.value?{paddingTop:`${s.value}px`,paddingBottom:`${c.value}px`}:{}),paddingTop:s,paddingBottom:c}};export{o as n,s as r,a as t};

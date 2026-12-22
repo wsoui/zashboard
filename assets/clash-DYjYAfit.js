@@ -1,0 +1,1 @@
+import{A as e,M as t}from"./backend-CcueNfZD.js";import{t as n}from"./config-uWnmy0I9.js";var r=async()=>{n.value=(await e()).data},i=async e=>{await t(e),r()};export{r as fetchConfigs,i as updateConfigs};
