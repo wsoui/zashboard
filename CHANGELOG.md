@@ -2,6 +2,14 @@
 
 # Changelog
 
+## [3.17.0-monolith.27](https://github.com/wsoui/zashboard/compare/v3.16.1-monolith.27...v3.17.0-monolith.27) (2026-12-22)
+
+
+### Features
+
+* **5gpn:** add nodes and routing rule pages ([9981b17](https://github.com/wsoui/zashboard/commit/9981b17396744cde19216779564e02c36f7ad5ae))
+* **5gpn:** preserve node editing, egress selection and fallback management ([fe0794b](https://github.com/wsoui/zashboard/commit/fe0794b460eb7721dd197b194d2b3ff15c583057))
+
 ## [3.16.1](https://github.com/Zephyruso/zashboard/compare/v3.16.0...v3.16.1) (2026-07-31)
 
 
