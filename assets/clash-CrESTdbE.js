@@ -1,0 +1,1 @@
+import{A as e,M as t}from"./backend-BLk-JRPY.js";import{t as n}from"./config-BpT3_VH_.js";var r=async()=>{n.value=(await e()).data},i=async e=>{await t(e),r()};export{r as fetchConfigs,i as updateConfigs};
